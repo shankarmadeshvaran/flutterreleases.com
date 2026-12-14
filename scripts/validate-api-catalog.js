@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { buildApiCatalog, buildOpenApi, buildDiscoveryLinkHeader } from './api-catalog.js';
+import { createMarkdownWorker } from './markdown-negotiation.js';
 
 const dist = 'packages/web/dist';
 const read = name => fs.readFileSync(path.join(dist, name), 'utf8');
@@ -68,9 +69,19 @@ assert.ok(block.includes('rel="api-catalog"'));
 assert.equal(buildApiCatalog('https://example.com/').linkset[0].anchor, 'https://example.com/releases.json');
 assert.equal(buildOpenApi('https://example.com/').servers[0].url, 'https://example.com');
 const routes = JSON.parse(read('_routes.json'));
-for (const route of ['/.well-known/api-catalog', '/openapi.json', '/api-docs/']) {
+for (const route of ['/.well-known/api-catalog', '/openapi.json']) {
   assert.ok(!routes.include.some(rule => rule === route || (rule.endsWith('*') && route.startsWith(rule.slice(0, -1)))), `${route} should remain a static asset`);
 }
+assert.ok(routes.include.includes('/api-docs/'), 'API docs must reach crawler reporting');
+const docsWorker = createMarkdownWorker({}, { '/api-docs': '/api-docs/' });
+const docsAsset = new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8', Link: '<catalog>; rel="api-catalog"' } });
+const docsResponse = await docsWorker.fetch(new Request(`${base}/api-docs/`, { headers: { Accept: 'text/markdown' } }), {
+  ASSETS: { fetch(request) { assert.equal(new URL(request.url).pathname, '/api-docs/'); return docsAsset; } },
+});
+assert.equal(await docsResponse.text(), html, 'Bot reporting must preserve static API documentation');
+assert.equal(docsResponse.headers.get('Content-Type'), 'text/html; charset=utf-8');
+assert.equal(docsResponse.headers.get('Link'), '<catalog>; rel="api-catalog"');
+assert.equal((await docsWorker.fetch(new Request(`${base}/api-docs`), {})).status, 301);
 
 const liveBase = process.argv.find(arg => arg.startsWith('--base-url='))?.slice('--base-url='.length);
 if (liveBase) {

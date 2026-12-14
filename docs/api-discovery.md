@@ -43,8 +43,10 @@ No Transform Rule is needed. `_headers` alone is not the owner of these
 Function-handled responses. If Pages falls back to static hosting because the
 Function is unavailable, these homepage discovery headers may be absent.
 
-These resources remain static assets outside the Markdown negotiation worker's
-route scope. Cloudflare Pages `_headers` assigns the catalog
+The catalog and OpenAPI files remain static assets outside the worker's route
+scope. API Docs passes through the Pages handler for background crawler reporting,
+with its static HTML and headers unchanged; it does not negotiate Markdown.
+Cloudflare Pages `_headers` assigns the catalog
 `application/linkset+json` with the RFC profile and an `api-catalog` Link header
 on GET and HEAD. `/releases.json` and `/api-docs/` also advertise the catalog.
 `_redirects` normalizes `/api-docs` to `/api-docs/`.

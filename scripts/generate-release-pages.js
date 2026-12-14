@@ -100,6 +100,8 @@ function generateMarkdownNegotiation(routes) {
     include: ['/', '/index.html', '/release', '/release/*', '/flutter-versions', '/flutter-versions/',
       '/tools/flutter-version-checker', '/tools/flutter-version-checker/', '/faq', '/faq/', '/blog', '/blog/*',
       '/index.md', '/flutter-versions.md', '/flutter-dart-compatibility.md', '/faq.md', '/blog.md',
+      '/api-docs', '/api-docs/', '/changelog', '/changelog/',
+      '/privacy-policy', '/privacy-policy/', '/terms-and-conditions', '/terms-and-conditions/',
       '/releases.json', '/feed.xml', '/sitemap.xml', '/robots.txt', '/llms.txt', '/llms-full.txt', '/links', '/links.html'],
     exclude: readBlogPosts().map(post => post.image).filter(image => image?.startsWith('/blog/')),
   }, null, 2));

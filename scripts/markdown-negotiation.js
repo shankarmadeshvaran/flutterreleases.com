@@ -62,12 +62,14 @@ async function missing(request, env) {
 }
 
 export function reportBotRequest(request, env, ctx) {
+  // Keep existing deployments working while adopting the documented secret name.
+  const apiKey = env.MINILYTICS_API_KEY || env.MINILYTICS_SITE_API_KEY;
   const ua = request.headers.get('User-Agent') || '';
-  if (!env.MINILYTICS_SITE_API_KEY || !ctx || !['GET', 'HEAD'].includes(request.method)
+  if (!apiKey || !ctx || !['GET', 'HEAD'].includes(request.method)
     || !/bot|crawl|spider|slurp|facebookexternalhit|embedly|quora link preview|whatsapp|telegram|discord|preview|headless|phantom|puppeteer|playwright|selenium|lighthouse|pingdom|uptime|monitor|curl|wget|python|axios|node-fetch|go-http|java\/|okhttp|httpclient|vercel|chatgpt-user|claude-user|perplexity|bytespider|ahrefs|semrush|mj12|dotbot/i.test(ua)) return;
   const url = new URL(request.url);
   // Production only. Never report query strings, credentials, fragments or IPs.
-  if (url.hostname !== 'flutterreleases.com' && url.hostname !== 'www.flutterreleases.com') return;
+  if (url.hostname !== 'flutterreleases.com' && !url.hostname.endsWith('.flutterreleases.com')) return;
   url.search = '';
   url.hash = '';
   url.username = '';
@@ -76,7 +78,7 @@ export function reportBotRequest(request, env, ctx) {
     try {
       const response = await fetch('https://minilytics.flutterreleases.workers.dev/api/v1/bots', {
         method: 'POST',
-        headers: { Authorization: `Bearer ${env.MINILYTICS_SITE_API_KEY}`, 'Content-Type': 'application/json' },
+        headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({ url: url.href, user_agent: ua.slice(0, 1024) }),
         signal: AbortSignal.timeout(3000),
       });

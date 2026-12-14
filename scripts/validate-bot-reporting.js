@@ -6,7 +6,7 @@ const calls = [];
 const pending = [];
 const ctx = { waitUntil(promise) { pending.push(promise); } };
 const env = {
-  MINILYTICS_SITE_API_KEY: 'test-only',
+  MINILYTICS_API_KEY: 'test-only',
   ASSETS: { fetch: async () => new Response('asset', { status: 200 }) },
 };
 const worker = createMarkdownWorker({});
@@ -30,8 +30,16 @@ try {
   await worker.fetch(request('Mozilla/5.0 Chrome/129.0 Safari/537.36'), env, ctx);
   await worker.fetch(request('GPTBot', 'https://preview.pages.dev/'), env, ctx);
   await worker.fetch(request('GPTBot', undefined, 'POST'), env, ctx);
-  await worker.fetch(request('GPTBot'), { ...env, MINILYTICS_SITE_API_KEY: '' }, ctx);
+  await worker.fetch(request('GPTBot'), { ...env, MINILYTICS_API_KEY: '' }, ctx);
   assert.equal(calls.length, 4, 'Humans, previews, writes and missing secrets must not report');
+  await worker.fetch(request('GPTBot', 'https://app.flutterreleases.com/'), env, ctx);
+  await worker.fetch(request('GPTBot', 'https://notflutterreleases.com/'), env, ctx);
+  await worker.fetch(request('GPTBot'), { ...env, MINILYTICS_API_KEY: '', MINILYTICS_SITE_API_KEY: 'legacy-only' }, ctx);
+  await worker.fetch(request('GPTBot'), { ...env, MINILYTICS_SITE_API_KEY: 'legacy-only' }, ctx);
+  await Promise.all(pending.splice(0));
+  assert.equal(calls.length, 7, 'Subdomains and legacy configuration work without admitting unrelated hosts');
+  assert.equal(calls[5].options.headers.Authorization, 'Bearer legacy-only');
+  assert.equal(calls[6].options.headers.Authorization, 'Bearer test-only', 'New secret takes precedence');
   globalThis.fetch = async () => { throw new Error('offline'); };
   assert.equal((await worker.fetch(request('GPTBot'), env, ctx)).status, 200);
   await Promise.all(pending);

@@ -10,7 +10,7 @@
     "test:api-catalog": "node scripts/validate-api-catalog.js",
     "test:markdown-negotiation": "node scripts/validate-markdown-negotiation.js",
     "test:theme": "node scripts/validate-theme.js",
-    "test:analytics": "node scripts/validate-analytics.js",
+    "test:analytics": "node scripts/validate-analytics.js && node scripts/validate-bot-reporting.js",
     "dev": "cd packages/web && bunx vite",
     "build": "turbo build",
     "build:web": "cd packages/web && bun run build",

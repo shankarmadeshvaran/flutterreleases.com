@@ -6,16 +6,21 @@
 
 The generated Pages handler reports crawler GET/HEAD requests in the background
 to Minilytics `/api/v1/bots`. Set the **production Pages secret**
-`MINILYTICS_SITE_API_KEY` to the Flutter Releases site's API key from Minilytics
-Settings. Never put this key in a Vite variable or generated assets. The secret
-persists across normal and crawler deployments.
+`MINILYTICS_API_KEY` to the Flutter Releases site's API key from Minilytics
+Settings & install → Bot analytics. Add it to your local `.env` (see
+`.env.template`), and an ignored `.dev.vars` for local Pages runtime. Set it as a
+production Pages secret and redeploy. The previous `MINILYTICS_SITE_API_KEY` is
+accepted as a fallback so existing deployments keep reporting. Never put this key
+in a Vite variable or generated assets. The secret persists across normal and
+crawler deployments.
 
-Reporting runs only on `flutterreleases.com` and `www.flutterreleases.com`, uses
+Reporting runs only on `flutterreleases.com` and its subdomains, uses
 user-agent claims rather than verified identities, strips query strings, and
 sends no IPs or cookies. It times out after three seconds, never retries, and
 does not delay or fail the page response. Missing configuration disables it.
 The handler covers existing negotiated pages plus direct Markdown, release JSON,
-feeds, robots, LLM files and the complete index. Images and scripts stay static.
+feeds, robots, LLM files, API docs, changelog, legal pages and the complete index.
+Images and scripts stay static.
 Each incoming GET or HEAD counts separately, including redirects. Requests blocked
 by Cloudflare or outside the handler's routes are not counted, so counts differ
 from Cloudflare analytics. Historical traffic is not imported.
@@ -23,6 +28,21 @@ from Cloudflare analytics. Historical traffic is not imported.
 Run `node scripts/validate-bot-reporting.js` and the Markdown negotiation checks.
 Test the generated handler with `wrangler pages dev`; preview/localhost requests
 must not report to production. Verify new live crawler requests in Minilytics.
+
+### Checkout and user identity
+
+This repository has no signup/login, pricing plans, or Dodo, Stripe, Polar or
+Razorpay checkout creation. It only links to Buy Me a Coffee; `support_click`
+measures that outbound click, not a completed payment. No attribution metadata,
+return URL, user identity or signup-completion event can be added to a nonexistent
+flow. The supplied Minilytics site currency is INR; do not infer revenue from
+support clicks. Future checkout integrations must merge `ml_vid` and `ml_sid`
+into provider metadata and preserve provider IDs on the return page.
+
+The global TypeScript declaration is in
+`packages/web/src/web/types/minilytics.d.ts`. Future browser calls must use optional
+chaining, for example `window.minilytics?.('identify', { user_id, email, name })`.
+No manual pageviews are required.
 
 ### Browser tracking
 
