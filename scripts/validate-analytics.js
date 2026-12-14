@@ -7,6 +7,9 @@ const dist = path.join(process.cwd(), 'packages/web/dist');
 const home = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 const enabled = home.includes('flutterreleases-analytics:start');
 if (process.argv.includes('--require-enabled')) assert.ok(enabled, 'Build with VITE_GA_MEASUREMENT_ID to test enabled analytics');
+const gaSource = /https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=(G-[A-Z0-9]+)"/;
+const measurementId = home.match(gaSource)?.[1];
+if (enabled) assert.ok(measurementId, 'GA4 must use a valid measurement ID');
 
 function htmlFiles(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
@@ -20,6 +23,10 @@ for (const file of files) {
   const html = fs.readFileSync(file, 'utf8');
   const tags = html.match(/googletagmanager\.com\/gtag\/js/g) || [];
   assert.equal(tags.length, enabled ? 1 : 0, `${file}: GA4 bootstrap count`);
+  if (enabled) {
+    assert.equal(html.match(gaSource)?.[1], measurementId, `${file}: GA4 must use the same measurement ID as the homepage`);
+    assert.ok(html.includes(`gtag('config', '${measurementId}'`), `${file}: GA4 configuration must match its loader`);
+  }
   const minilytics = [...html.matchAll(/<script\b([^>]*\bsrc="https:\/\/minilytics\.flutterreleases\.workers\.dev\/js\/script\.js"[^>]*)><\/script>/g)];
   assert.equal(minilytics.length, 1, `${file}: Minilytics must load once, independently of GA4`);
   assert.ok(html.indexOf(minilytics[0][0]) < html.indexOf('</head>'), `${file}: Minilytics must be in the head`);

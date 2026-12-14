@@ -124,7 +124,14 @@ additional virtual page views. A query-selected release remains a homepage visit
 with a `release_deep_link_viewed` event.
 
 After building and generating the static site, run `bun run test:analytics`.
-Use `bun run test:analytics --require-enabled` for a build with a measurement ID
+Both production deployment paths also run
+`node scripts/validate-analytics.js --require-enabled` and the bot-reporting
+checks after generation and before upload. This requires exactly one GA4 loader
+with the same measurement ID on every HTML page, and one Minilytics script.
+It prevents publishing a build with GA4 missing or inconsistent while retaining
+local builds without GA4. The crawler's discovery, data commits and schedule
+are unchanged; the additional check applies only to its deployment stage.
+Use `node scripts/validate-analytics.js --require-enabled` for a build with a measurement ID
 to check all HTML files and static click behavior. Builds without an ID should
 contain no GA4 bootstrap. Use a test ID for local checks rather than sending
 test traffic into the production property.
