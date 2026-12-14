@@ -100,6 +100,15 @@ assert.ok(pageHtml.includes('#static-seo .grid {'), 'Fallback grid styles must n
 assert.ok(pageHtml.includes('#static-seo nav {'), 'Fallback navigation styles must stay scoped');
 assert.ok(!/^\s*\.grid\s*\{/m.test(pageHtml), 'No unscoped fallback grid selector');
 const homeHtml = fs.readFileSync(DIST_HOME, 'utf8');
+const installedSdkHelp = JSON.parse(fs.readFileSync(path.join(ROOT, 'packages/web/src/web/data/faq.json'), 'utf8'))
+  .find(item => item.id === 'installed-sdk-versions');
+assert.ok(installedSdkHelp, 'Shared installed SDK guidance must exist');
+for (const file of ['tools/flutter-version-checker/index.html', 'flutter-dart-compatibility.md', 'faq.md']) {
+  const content = fs.readFileSync(path.join(ROOT, 'packages/web/dist', file), 'utf8');
+  assertIncludes(content, installedSdkHelp.question, `${file} installed SDK heading`);
+  assertIncludes(content, 'flutter --version', `${file} installed SDK command`);
+  assertIncludes(content, 'cannot detect your local installation', `${file} local detection limitation`);
+}
 const sitemapXml = fs.readFileSync(path.join(ROOT, 'packages', 'web', 'dist', 'sitemap.xml'), 'utf8');
 const canonical = `${SITE_URL}/tools/flutter-version-checker/`;
 const latestStableUrl = `${SITE_URL}/release/${encodeURIComponent(latestStable.version)}/`;

@@ -1848,6 +1848,11 @@ function buildVersionCheckerPageHtml(items, generatedAt, appAssetTags = '') {
       <p>${compatibility?.compatible ? `Compatible: Flutter ${htmlEscape(exampleRelease.version)} ships with Dart ${htmlEscape(exampleDart)}.` : 'Compatibility is determined by the Dart SDK bundled with each Flutter release.'}</p>
       <p class="muted">Flutter releases ship with a specific Dart SDK. This page does not imply arbitrary Dart SDK versions can be swapped into a Flutter installation.</p>
     </section>
+    ${readFaqItems().filter(item => item.id === 'installed-sdk-versions').map(item => `<section aria-labelledby="installed-sdk-versions">
+      <h2 id="installed-sdk-versions">${htmlEscape(item.question)}</h2>
+      <p>${htmlEscape(item.answer)}</p>
+      <div class="resource-links">${(item.links || []).map(buildFaqLinkHtml).join(' ')}</div>
+    </section>`).join('')}
     <section>
       <div class="section-head">
         <div>
@@ -2515,11 +2520,18 @@ function buildFlutterVersionsMarkdown(items) {
 
 function buildCompatibilityMarkdown(items) {
   const stable = stableReleases(items);
+  const installedSdkHelp = readFaqItems().find(item => item.id === 'installed-sdk-versions');
   const lines = [
     '# Flutter and Dart Compatibility',
     '',
     'Flutter releases bundle a specific Dart SDK. Use this mapping to find which Dart SDK ships with a Flutter release.',
     '',
+    ...(installedSdkHelp ? [
+      `## ${markdownEscape(installedSdkHelp.question)}`, '',
+      markdownEscape(installedSdkHelp.answer), '',
+      ...(installedSdkHelp.links || []).map(link => markdownLink(link.label, link.href)), '',
+      '## Stable Flutter and Dart Compatibility', '',
+    ] : []),
     '| Flutter | Dart | Channel | Released |',
     '|---|---|---|---|',
   ];

@@ -6,6 +6,7 @@ import { useDarkMode } from "../hooks/useDarkMode";
 import { useMeta } from "../hooks/useMeta";
 import { useReleases } from "../hooks/useReleases";
 import { trackEvent } from "../lib/analytics";
+import faqItems from "../data/faq.json";
 import {
   checkFlutterDartCompatibility,
   filterFlutterVersions,
@@ -22,6 +23,7 @@ const DESCRIPTION =
   "Check which Dart SDK version ships with any Flutter release and find Flutter versions compatible with a specific Dart version.";
 
 type Mode = "flutter-to-dart" | "dart-to-flutter";
+const installedSdkHelp = faqItems.find(item => item.id === "installed-sdk-versions");
 type ChannelFilter = Channel | "all" | "prerelease";
 
 const CHANNEL_FILTERS: { label: string; value: ChannelFilter }[] = [
@@ -632,6 +634,24 @@ export default function FlutterVersionCheckerPage() {
                   )}
                 </div>
               </section>
+
+              {installedSdkHelp && (
+                <section aria-labelledby="installed-sdk-versions">
+                  <h2 id="installed-sdk-versions" className="text-lg font-semibold" style={{ color: "var(--text-primary)" }}>
+                    {installedSdkHelp.question}
+                  </h2>
+                  <p className="text-sm mt-2 leading-relaxed" style={{ color: "var(--text-secondary)" }}>
+                    {installedSdkHelp.answer}
+                  </p>
+                  <div className="mt-2 text-sm">
+                    {installedSdkHelp.links?.map(link => (
+                      <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="hover:underline" style={{ color: "var(--accent)" }}>
+                        {link.label}
+                      </a>
+                    ))}
+                  </div>
+                </section>
+              )}
 
               <section>
                 <div className="mb-4">

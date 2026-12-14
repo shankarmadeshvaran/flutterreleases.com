@@ -38,6 +38,17 @@
     ]
   },
   {
+    "id": "installed-sdk-versions",
+    "question": "How do I check my installed Flutter and Dart versions?",
+    "answer": "Run flutter --version in your terminal to see the installed Flutter version and its bundled Dart SDK version. The command uses the Flutter installation on your PATH. Use the compatibility checker to compare those versions against published releases; this website cannot detect your local installation.",
+    "links": [
+      {
+        "label": "Flutter command-line reference",
+        "href": "https://docs.flutter.dev/reference/flutter-cli"
+      }
+    ]
+  },
+  {
     "question": "Can one Dart SDK version map to multiple Flutter releases?",
     "answer": "Yes. Flutter patch releases and prerelease builds can bundle the same Dart SDK version. The compatibility checker lists every matching Flutter release and keeps stable results first."
   },

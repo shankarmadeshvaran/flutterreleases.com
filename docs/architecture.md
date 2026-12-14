@@ -58,6 +58,11 @@ for Accept handling, caching, Function quotas, and deployment validation.
 
 ## Data Ownership
 
+Installed SDK guidance is shared through the `installed-sdk-versions` FAQ entry.
+The interactive checker, generated checker HTML, compatibility Markdown, and FAQ
+consume that entry. It explains local `flutter --version` output separately from
+the website's published-release lookup; the website does not inspect local SDKs.
+
 Analytics is separate from release-data ownership. The Minilytics script in
 `packages/web/index.html` is copied by the full generator into every HTML head,
 independently of optional GA4 injection. No analytics is injected into JSON,
