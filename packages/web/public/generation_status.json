@@ -1,28 +1,14 @@
 {
   "status": "ok",
-  "generated_at": "2026-12-14T10:25:33.429Z",
+  "generated_at": "2026-12-14T10:30:54.336Z",
   "counts": {},
   "channels": {
-    "main": {
-      "total": 1,
-      "verified": 1
-    },
-    "beta": {
-      "total": 223,
-      "verified": 223
-    },
-    "stable": {
-      "total": 200,
-      "verified": 200
-    },
     "dev": {
-      "total": 1,
+      "total": 7,
       "verified": 0
     }
   },
-  "errors": [
-    "Manifest discovery returned no items; reused canonical releases.json"
-  ],
+  "errors": [],
   "feed_count": 425,
   "count": 425
 }
