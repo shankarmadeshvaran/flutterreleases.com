@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-16T17:13:33.622Z",
+    "generated_at": "2026-12-17T13:01:02.897Z",
     "source": "auto-crawled",
     "count": 425
   },
@@ -9,12 +9,12 @@
       "version": "main",
       "channel": "main",
       "release_type": "Development",
-      "released": "2026-12-16",
+      "released": "2026-12-17",
       "dart_version": null,
-      "framework_revision": "ed3c87d",
+      "framework_revision": "6f41bd7",
       "engine_revision": null,
       "git_tag": null,
-      "build": "ed3c87d",
+      "build": "6f41bd7",
       "requires": {},
       "platforms": {
         "macos_arm64": null,
@@ -33,7 +33,7 @@
         "web": null,
         "tools": null
       },
-      "ref_url": "https://github.com/flutter/flutter/commit/ed3c87dac5b77c6f04b28ca1475b3eceb723450e",
+      "ref_url": "https://github.com/flutter/flutter/commit/6f41bd7d874d41de0cc9a0d7935d0ffad51099de",
       "verified": true,
       "sources": [
         "GitHub flutter/flutter main branch",
@@ -41,7 +41,7 @@
       ],
       "source_urls": {
         "release_notes": "https://github.com/flutter/flutter/commits/main",
-        "github": "https://github.com/flutter/flutter/commit/ed3c87dac5b77c6f04b28ca1475b3eceb723450e",
+        "github": "https://github.com/flutter/flutter/commit/6f41bd7d874d41de0cc9a0d7935d0ffad51099de",
         "deps": "https://github.com/flutter/flutter/blob/main/DEPS"
       }
     },
