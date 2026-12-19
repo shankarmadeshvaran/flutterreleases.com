@@ -1,20 +1,20 @@
 {
   "meta": {
-    "generated_at": "2026-12-18T12:43:36.235Z",
+    "generated_at": "2026-12-19T12:03:35.722Z",
     "source": "auto-crawled",
-    "count": 425
+    "count": 426
   },
   "items": [
     {
       "version": "main",
       "channel": "main",
       "release_type": "Development",
-      "released": "2026-12-18",
+      "released": "2026-12-19",
       "dart_version": null,
-      "framework_revision": "ecc8105",
+      "framework_revision": "34f1c24",
       "engine_revision": null,
       "git_tag": null,
-      "build": "ecc8105",
+      "build": "34f1c24",
       "requires": {},
       "platforms": {
         "macos_arm64": null,
@@ -33,7 +33,7 @@
         "web": null,
         "tools": null
       },
-      "ref_url": "https://github.com/flutter/flutter/commit/ecc8105902374cbe424f8556f98beab6d052dade",
+      "ref_url": "https://github.com/flutter/flutter/commit/34f1c24b352497d5429ac2c63c4b5d564bc7a6cf",
       "verified": true,
       "sources": [
         "GitHub flutter/flutter main branch",
@@ -41,8 +41,61 @@
       ],
       "source_urls": {
         "release_notes": "https://github.com/flutter/flutter/commits/main",
-        "github": "https://github.com/flutter/flutter/commit/ecc8105902374cbe424f8556f98beab6d052dade",
+        "github": "https://github.com/flutter/flutter/commit/34f1c24b352497d5429ac2c63c4b5d564bc7a6cf",
         "deps": "https://github.com/flutter/flutter/blob/main/DEPS"
+      }
+    },
+    {
+      "version": "3.52.0-0.2.pre",
+      "channel": "beta",
+      "release_type": "Release",
+      "released": "2026-12-19",
+      "dart_version": "3.15.0",
+      "framework_revision": "b351702",
+      "engine_revision": null,
+      "git_tag": "3.52.0-0.2.pre",
+      "build": "b351702",
+      "requires": {},
+      "platforms": {
+        "macos_arm64": "https://storage.googleapis.com/flutter_infra_release/releases/beta/macos/flutter_macos_arm64_3.52.0-0.2.pre-beta.zip",
+        "macos_x64": "https://storage.googleapis.com/flutter_infra_release/releases/beta/macos/flutter_macos_3.52.0-0.2.pre-beta.zip",
+        "windows_x64": "https://storage.googleapis.com/flutter_infra_release/releases/beta/windows/flutter_windows_3.52.0-0.2.pre-beta.zip",
+        "linux_x64": "https://storage.googleapis.com/flutter_infra_release/releases/beta/linux/flutter_linux_3.52.0-0.2.pre-beta.tar.xz"
+      },
+      "release_notes": {
+        "base": null,
+        "framework": null,
+        "material": null,
+        "ios": null,
+        "android": null,
+        "windows": null,
+        "linux": null,
+        "web": null,
+        "tools": null
+      },
+      "ref_url": "https://github.com/flutter/flutter/releases/tag/3.52.0-0.2.pre",
+      "verified": true,
+      "link_status": {
+        "release_notes": {
+          "url": "https://github.com/flutter/flutter/releases/tag/3.52.0-0.2.pre",
+          "ok": true,
+          "source": "github-release-tag",
+          "anchor_verified": false
+        },
+        "downloads": {
+          "macos_arm64": true,
+          "macos_x64": true,
+          "windows_x64": true,
+          "linux_x64": true
+        }
+      },
+      "sources": [
+        "Flutter SDK Archive",
+        "GitHub Tags"
+      ],
+      "source_urls": {
+        "sdk_archive": "https://docs.flutter.dev/release/archive",
+        "github": "https://github.com/flutter/flutter/releases/tag/3.52.0-0.2.pre"
       }
     },
     {
