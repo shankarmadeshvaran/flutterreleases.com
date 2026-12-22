@@ -1,20 +1,20 @@
 {
   "meta": {
-    "generated_at": "2026-12-21T15:16:51.938Z",
+    "generated_at": "2026-12-22T13:58:43.202Z",
     "source": "auto-crawled",
-    "count": 426
+    "count": 427
   },
   "items": [
     {
       "version": "main",
       "channel": "main",
       "release_type": "Development",
-      "released": "2026-12-21",
+      "released": "2026-12-22",
       "dart_version": null,
-      "framework_revision": "a717f29",
+      "framework_revision": "11c0e2e",
       "engine_revision": null,
       "git_tag": null,
-      "build": "a717f29",
+      "build": "11c0e2e",
       "requires": {},
       "platforms": {
         "macos_arm64": null,
@@ -33,7 +33,7 @@
         "web": null,
         "tools": null
       },
-      "ref_url": "https://github.com/flutter/flutter/commit/a717f29fdc1b21e96f0842654daca0019b99f447",
+      "ref_url": "https://github.com/flutter/flutter/commit/11c0e2ee1f57ec946d9741debbe210ede30b201b",
       "verified": true,
       "sources": [
         "GitHub flutter/flutter main branch",
@@ -41,8 +41,62 @@
       ],
       "source_urls": {
         "release_notes": "https://github.com/flutter/flutter/commits/main",
-        "github": "https://github.com/flutter/flutter/commit/a717f29fdc1b21e96f0842654daca0019b99f447",
+        "github": "https://github.com/flutter/flutter/commit/11c0e2ee1f57ec946d9741debbe210ede30b201b",
         "deps": "https://github.com/flutter/flutter/blob/main/DEPS"
+      }
+    },
+    {
+      "version": "3.50.4",
+      "channel": "stable",
+      "release_type": "Hotfix",
+      "released": "2026-12-21",
+      "dart_version": "3.14.4",
+      "framework_revision": "fd84ba6",
+      "engine_revision": null,
+      "git_tag": "3.50.4",
+      "build": "fd84ba6",
+      "requires": {},
+      "platforms": {
+        "macos_arm64": "https://storage.googleapis.com/flutter_infra_release/releases/stable/macos/flutter_macos_arm64_3.50.4-stable.zip",
+        "macos_x64": "https://storage.googleapis.com/flutter_infra_release/releases/stable/macos/flutter_macos_3.50.4-stable.zip",
+        "windows_x64": "https://storage.googleapis.com/flutter_infra_release/releases/stable/windows/flutter_windows_3.50.4-stable.zip",
+        "linux_x64": "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.50.4-stable.tar.xz"
+      },
+      "release_notes": {
+        "base": "https://github.com/flutter/flutter/blob/stable/CHANGELOG.md#3504",
+        "framework": null,
+        "material": null,
+        "ios": null,
+        "android": null,
+        "windows": null,
+        "linux": null,
+        "web": null,
+        "tools": null
+      },
+      "ref_url": "https://github.com/flutter/flutter/releases/tag/3.50.4",
+      "verified": true,
+      "link_status": {
+        "release_notes": {
+          "url": "https://github.com/flutter/flutter/blob/stable/CHANGELOG.md#3504",
+          "ok": true,
+          "source": "flutter-stable-changelog",
+          "anchor_verified": true
+        },
+        "downloads": {
+          "macos_arm64": true,
+          "macos_x64": true,
+          "windows_x64": true,
+          "linux_x64": true
+        }
+      },
+      "sources": [
+        "Flutter SDK Archive",
+        "GitHub Tags"
+      ],
+      "source_urls": {
+        "sdk_archive": "https://docs.flutter.dev/release/archive",
+        "release_notes": "https://github.com/flutter/flutter/blob/stable/CHANGELOG.md#3504",
+        "github": "https://github.com/flutter/flutter/releases/tag/3.50.4"
       }
     },
     {
